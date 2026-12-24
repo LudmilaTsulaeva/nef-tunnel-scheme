@@ -19,16 +19,13 @@
     border: 1px solid #E2E8F0;
     border-radius: 16px;
     padding: 22px 24px;
-    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
   }
   .top-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 18px;
-    gap: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 18px; gap: 12px;
   }
-  .top-title { font-size: 15px; font-weight: 700; color: #0F172A; }
+  .top-title { font-size: 15.5px; font-weight: 700; color: #0F172A; }
   .top-sub { font-size: 13.5px; color: #64748B; margin-left: 8px; font-weight: 400; }
   .pause-btn {
     width: 34px; height: 34px; border-radius: 50%;
@@ -49,30 +46,29 @@
 
   svg {
     width: 100%; height: auto; display: block;
-    border-radius: 10px; border: 1px solid #CBD5E1;
+    border-radius: 12px; border: 1px solid #E2E8F0;
+    background: #FAFBFD;
   }
   .dim-line {
     display: flex; align-items: center; justify-content: center;
-    gap: 8px; margin: 6px 0 18px; color: #64748B; font-size: 12px; font-weight: 700;
+    gap: 10px; margin: 6px 0 18px; color: #64748B; font-size: 12px; font-weight: 700;
   }
   .dim-line span.line { flex: 1; height: 1px; background: #CBD5E1; position: relative; }
 
   @keyframes airMove {
-    0% { stroke-dashoffset: 32; }
+    0% { stroke-dashoffset: 36; }
     100% { stroke-dashoffset: 0; }
   }
   @keyframes pulseZone {
-    0%, 100% { fill-opacity: 0.14; }
-    50% { fill-opacity: 0.26; }
+    0%, 100% { fill-opacity: 0.16; }
+    50% { fill-opacity: 0.30; }
   }
-  .flow-anim { stroke-dasharray: 8 8; animation: airMove 0.9s linear infinite; }
+  .flow-anim { stroke-dasharray: 10 8; animation: airMove 0.85s linear infinite; }
   .paused .flow-anim { animation-play-state: paused; }
   .heat-pulse { animation: pulseZone 2s ease-in-out infinite; }
   .paused .heat-pulse { animation-play-state: paused; }
 
-  .note-line {
-    font-size: 12.5px; color: #475569; margin: -4px 0 14px;
-  }
+  .note-line { font-size: 12.5px; color: #475569; margin: -4px 0 14px; }
   .note-line b { color: #0F172A; }
 
   .kpi-grid {
@@ -116,35 +112,52 @@
     <span class="sec-name">1. Эталон Юга: туннель 50 м (сквозная тяга)</span>
     <span class="stat-good" id="stat50">Воздухообмен 97% · Риск гнилей 18 %</span>
   </div>
-  <svg viewBox="0 0 760 96">
+  <svg viewBox="0 0 760 116">
     <defs>
-      <linearGradient id="sky50" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#E0F2FE"/>
-        <stop offset="50%" stop-color="#F0F9FF"/>
-        <stop offset="100%" stop-color="#E0F2FE"/>
+      <linearGradient id="dome50" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#E0F2FE" stop-opacity="0.20"/>
       </linearGradient>
+      <marker id="arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284C7"/>
+      </marker>
     </defs>
-    <rect x="28" y="8" width="704" height="80" rx="10" fill="url(#sky50)" stroke="#94A3B8" stroke-width="1.5"/>
-    <!-- Дуги каркаса -->
-    <g stroke="#CBD5E1" stroke-width="1.5">
-      <line x1="90" y1="8" x2="90" y2="88"/><line x1="155" y1="8" x2="155" y2="88"/>
-      <line x1="220" y1="8" x2="220" y2="88"/><line x1="285" y1="8" x2="285" y2="88"/>
-      <line x1="350" y1="8" x2="350" y2="88"/><line x1="415" y1="8" x2="415" y2="88"/>
-      <line x1="480" y1="8" x2="480" y2="88"/><line x1="545" y1="8" x2="545" y2="88"/>
-      <line x1="610" y1="8" x2="610" y2="88"/><line x1="675" y1="8" x2="675" y2="88"/>
+
+    <!-- Объёмный купол туннеля (арочные торцы + свод) -->
+    <path d="M 65 94 C 42 94, 36 62, 36 48 C 36 26, 52 14, 76 14 L 684 14 C 708 14, 724 26, 724 48 C 724 62, 718 94, 695 94 Z" fill="url(#dome50)" stroke="#64748B" stroke-width="1.6"/>
+    <!-- Передняя и задняя арки торцов -->
+    <path d="M 65 94 C 84 94, 90 62, 90 48 C 90 26, 78 14, 65 14" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+    <path d="M 695 94 C 676 94, 670 62, 670 48 C 670 26, 682 14, 695 14" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+    <!-- Дуги каркаса в перспективе -->
+    <g stroke="#CBD5E1" stroke-width="1.2" fill="none">
+      <path d="M 145 14 C 154 35, 154 70, 145 94"/><path d="M 205 14 C 212 35, 212 70, 205 94"/>
+      <path d="M 265 14 C 270 35, 270 70, 265 94"/><path d="M 325 14 C 328 35, 328 70, 325 94"/>
+      <path d="M 380 14 L 380 94"/>
+      <path d="M 435 14 C 432 35, 432 70, 435 94"/><path d="M 495 14 C 490 35, 490 70, 495 94"/>
+      <path d="M 555 14 C 548 35, 548 70, 555 94"/><path d="M 615 14 C 606 35, 606 70, 615 94"/>
     </g>
-    <!-- Грядки -->
-    <line x1="38" y1="81" x2="722" y2="81" stroke="#22C55E" stroke-width="5" stroke-dasharray="10 6"/>
-    <!-- Потоки воздуха -->
-    <line x1="36" y1="30" x2="724" y2="30" stroke="#38BDF8" stroke-width="2.2" class="flow-anim"/>
-    <line x1="36" y1="48" x2="724" y2="48" stroke="#0284C7" stroke-width="2.5" class="flow-anim"/>
-    <line x1="36" y1="66" x2="724" y2="66" stroke="#38BDF8" stroke-width="2.2" class="flow-anim"/>
-    <!-- Вход/выход ветра -->
-    <text x="10" y="53" fill="#0284C7" font-size="16" font-weight="800">≈</text>
-    <text x="738" y="53" fill="#0284C7" font-size="16" font-weight="800">≈</text>
-    <!-- Центральная плашка -->
-    <rect x="295" y="34" width="170" height="26" rx="13" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.5"/>
-    <text id="pill50Text" x="380" y="51" fill="#0369A1" font-size="12" font-weight="700" text-anchor="middle">Сквозной продув +38,5°C</text>
+
+    <!-- Коричневая грядка и зелёные кустики -->
+    <rect x="52" y="88" width="656" height="7" rx="3" fill="#8D6E63"/>
+    <g fill="#22C55E">
+      <ellipse cx="95" cy="85" rx="14" ry="6"/><ellipse cx="135" cy="85" rx="14" ry="6"/>
+      <ellipse cx="175" cy="85" rx="14" ry="6"/><ellipse cx="215" cy="85" rx="14" ry="6"/>
+      <ellipse cx="255" cy="85" rx="14" ry="6"/><ellipse cx="295" cy="85" rx="14" ry="6"/>
+      <ellipse cx="335" cy="85" rx="14" ry="6"/><ellipse cx="380" cy="85" rx="14" ry="6"/>
+      <ellipse cx="425" cy="85" rx="14" ry="6"/><ellipse cx="465" cy="85" rx="14" ry="6"/>
+      <ellipse cx="505" cy="85" rx="14" ry="6"/><ellipse cx="545" cy="85" rx="14" ry="6"/>
+      <ellipse cx="585" cy="85" rx="14" ry="6"/><ellipse cx="625" cy="85" rx="14" ry="6"/>
+      <ellipse cx="665" cy="85" rx="14" ry="6"/>
+    </g>
+
+    <!-- Плавные сквозные потоки воздуха со стрелками -->
+    <path d="M 12 36 Q 38 30, 65 32 L 705 32 Q 730 32, 748 28" fill="none" stroke="#38BDF8" stroke-width="2" class="flow-anim" marker-end="url(#arrowBlue)"/>
+    <path d="M 8 52 Q 38 52, 65 50 L 705 50 Q 730 50, 750 52" fill="none" stroke="#0284C7" stroke-width="2.4" class="flow-anim" marker-end="url(#arrowBlue)"/>
+    <path d="M 14 68 Q 38 72, 65 68 L 705 68 Q 730 68, 746 72" fill="none" stroke="#38BDF8" stroke-width="2" class="flow-anim" marker-end="url(#arrowBlue)"/>
+
+    <!-- Плашка температуры в центре -->
+    <rect x="290" y="36" width="180" height="28" rx="14" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.5"/>
+    <text id="pill50Text" x="380" y="54" fill="#0369A1" font-size="12.5" font-weight="700" text-anchor="middle">Сквозной продув +38,5°C</text>
   </svg>
   <div class="dim-line"><span class="line"></span><span>50 м</span><span class="line"></span></div>
 <!-- КОНЕЦ ЧАСТИ 1 -->
@@ -153,37 +166,56 @@
     <span class="sec-name" id="badHeadName">2. Длинный туннель 90 м: почему нельзя 80–100 м на Юге</span>
     <span class="stat-bad" id="statBad">Воздухообмен 42 % · Риск гнилей 75 %</span>
   </div>
-  <svg viewBox="0 0 760 96">
+  <svg viewBox="0 0 760 116">
     <defs>
-      <linearGradient id="skyBad" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#E0F2FE"/>
-        <stop offset="28%" stop-color="#FEF2F2"/>
-        <stop offset="72%" stop-color="#FEF2F2"/>
-        <stop offset="100%" stop-color="#E0F2FE"/>
+      <linearGradient id="domeBad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.45"/>
+        <stop offset="28%" stop-color="#FEE2E2" stop-opacity="0.45"/>
+        <stop offset="72%" stop-color="#FEE2E2" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.45"/>
       </linearGradient>
     </defs>
-    <rect x="28" y="8" width="704" height="80" rx="10" fill="url(#skyBad)" stroke="#94A3B8" stroke-width="1.5"/>
-    <g stroke="#CBD5E1" stroke-width="1.5">
-      <line x1="80" y1="8" x2="80" y2="88"/><line x1="135" y1="8" x2="135" y2="88"/>
-      <line x1="190" y1="8" x2="190" y2="88"/><line x1="245" y1="8" x2="245" y2="88"/>
-      <line x1="300" y1="8" x2="300" y2="88"/><line x1="355" y1="8" x2="355" y2="88"/>
-      <line x1="410" y1="8" x2="410" y2="88"/><line x1="465" y1="8" x2="465" y2="88"/>
-      <line x1="520" y1="8" x2="520" y2="88"/><line x1="575" y1="8" x2="575" y2="88"/>
-      <line x1="630" y1="8" x2="630" y2="88"/><line x1="685" y1="8" x2="685" y2="88"/>
+
+    <!-- Объёмный купол туннеля -->
+    <path d="M 55 94 C 32 94, 26 62, 26 48 C 26 26, 42 14, 66 14 L 694 14 C 718 14, 734 26, 734 48 C 734 62, 728 94, 705 94 Z" fill="url(#domeBad)" stroke="#64748B" stroke-width="1.6"/>
+    <path d="M 55 94 C 74 94, 80 62, 80 48 C 80 26, 68 14, 55 14" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+    <path d="M 705 94 C 686 94, 680 62, 680 48 C 680 26, 692 14, 705 14" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+
+    <!-- Дуги каркаса -->
+    <g stroke="#CBD5E1" stroke-width="1.2" fill="none">
+      <path d="M 125 14 C 134 35, 134 70, 125 94"/><path d="M 180 14 C 188 35, 188 70, 180 94"/>
+      <path d="M 235 14 C 241 35, 241 70, 235 94"/><path d="M 290 14 C 294 35, 294 70, 290 94"/>
+      <path d="M 345 14 C 347 35, 347 70, 345 94"/><path d="M 415 14 C 413 35, 413 70, 415 94"/>
+      <path d="M 470 14 C 466 35, 466 70, 470 94"/><path d="M 525 14 C 519 35, 519 70, 525 94"/>
+      <path d="M 580 14 C 572 35, 572 70, 580 94"/><path d="M 635 14 C 626 35, 626 70, 635 94"/>
     </g>
-    <line x1="38" y1="81" x2="722" y2="81" stroke="#22C55E" stroke-width="5" stroke-dasharray="10 6"/>
-    <!-- Красная зона застоя -->
-    <rect id="stagZone" x="235" y="10" width="290" height="76" rx="6" fill="#EF4444" stroke="#F87171" stroke-dasharray="4 3" class="heat-pulse"/>
-    <!-- Затухающие потоки -->
-    <line id="fL1" x1="36" y1="32" x2="225" y2="32" stroke="#38BDF8" stroke-width="2.2" class="flow-anim"/>
-    <line id="fL2" x1="36" y1="50" x2="225" y2="50" stroke="#0284C7" stroke-width="2.5" class="flow-anim"/>
-    <line id="fR1" x1="724" y1="32" x2="535" y2="32" stroke="#38BDF8" stroke-width="2.2" class="flow-anim"/>
-    <line id="fR2" x1="724" y1="50" x2="535" y2="50" stroke="#0284C7" stroke-width="2.5" class="flow-anim"/>
-    <text x="10" y="53" fill="#0284C7" font-size="16" font-weight="800">≈</text>
-    <text x="738" y="53" fill="#0284C7" font-size="16" font-weight="800">≈</text>
-    <!-- Центральная плашка застоя -->
-    <rect x="295" y="34" width="170" height="26" rx="13" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5"/>
-    <text id="pillBadText" x="380" y="51" fill="#DC2626" font-size="12" font-weight="700" text-anchor="middle">Застой 34 м · +46°C</text>
+
+    <!-- Красная зона теплового застоя в центре -->
+    <rect id="stagZone" x="225" y="15" width="310" height="73" rx="8" fill="#EF4444" stroke="#F87171" stroke-width="1.5" stroke-dasharray="5 3" class="heat-pulse"/>
+
+    <!-- Коричневая грядка и кустики -->
+    <rect x="42" y="88" width="676" height="7" rx="3" fill="#8D6E63"/>
+    <g fill="#22C55E">
+      <ellipse cx="80" cy="85" rx="13" ry="6"/><ellipse cx="118" cy="85" rx="13" ry="6"/>
+      <ellipse cx="156" cy="85" rx="13" ry="6"/><ellipse cx="194" cy="85" rx="13" ry="6"/>
+      <ellipse cx="232" cy="85" rx="13" ry="6"/><ellipse cx="270" cy="85" rx="13" ry="6"/>
+      <ellipse cx="308" cy="85" rx="13" ry="6"/><ellipse cx="346" cy="85" rx="13" ry="6"/>
+      <ellipse cx="380" cy="85" rx="13" ry="6"/><ellipse cx="414" cy="85" rx="13" ry="6"/>
+      <ellipse cx="452" cy="85" rx="13" ry="6"/><ellipse cx="490" cy="85" rx="13" ry="6"/>
+      <ellipse cx="528" cy="85" rx="13" ry="6"/><ellipse cx="566" cy="85" rx="13" ry="6"/>
+      <ellipse cx="604" cy="85" rx="13" ry="6"/><ellipse cx="642" cy="85" rx="13" ry="6"/>
+      <ellipse cx="680" cy="85" rx="13" ry="6"/>
+    </g>
+
+    <!-- Затухающие потоки воздуха с двух торцов -->
+    <path id="fL1" d="M 8 38 Q 35 34, 60 36 L 212 36" fill="none" stroke="#38BDF8" stroke-width="2" class="flow-anim" marker-end="url(#arrowBlue)"/>
+    <path id="fL2" d="M 8 56 Q 35 56, 60 54 L 212 54" fill="none" stroke="#0284C7" stroke-width="2.4" class="flow-anim" marker-end="url(#arrowBlue)"/>
+    <path id="fR1" d="M 752 38 Q 725 34, 700 36 L 548 36" fill="none" stroke="#38BDF8" stroke-width="2" class="flow-anim" marker-end="url(#arrowBlue)"/>
+    <path id="fR2" d="M 752 56 Q 725 56, 700 54 L 548 54" fill="none" stroke="#0284C7" stroke-width="2.4" class="flow-anim" marker-end="url(#arrowBlue)"/>
+
+    <!-- Плашка застоя в центре -->
+    <rect x="290" y="36" width="180" height="28" rx="14" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5"/>
+    <text id="pillBadText" x="380" y="54" fill="#DC2626" font-size="12.5" font-weight="700" text-anchor="middle">Застой 34 м · +46°C</text>
   </svg>
   <div class="dim-line"><span class="line"></span><span id="dimBadVal">90 м</span><span class="line"></span></div>
 
@@ -259,10 +291,15 @@
     var x = 380 - w / 2;
     var z = document.getElementById('stagZone');
     z.setAttribute('x', x); z.setAttribute('width', w);
-    document.getElementById('fL1').setAttribute('x2', stagM === 0 ? 380 : x - 8);
-    document.getElementById('fL2').setAttribute('x2', stagM === 0 ? 380 : x - 8);
-    document.getElementById('fR1').setAttribute('x2', stagM === 0 ? 380 : x + w + 8);
-    document.getElementById('fR2').setAttribute('x2', stagM === 0 ? 380 : x + w + 8);
+
+    var endL = stagM === 0 ? 372 : Math.max(85, x - 12);
+    var endR = stagM === 0 ? 388 : Math.min(675, x + w + 12);
+
+    document.getElementById('fL1').setAttribute('d', 'M 8 38 Q 35 34, 60 36 L ' + endL + ' 36');
+    document.getElementById('fL2').setAttribute('d', 'M 8 56 Q 35 56, 60 54 L ' + endL + ' 54');
+    document.getElementById('fR1').setAttribute('d', 'M 752 38 Q 725 34, 700 36 L ' + endR + ' 36');
+    document.getElementById('fR2').setAttribute('d', 'M 752 56 Q 725 56, 700 54 L ' + endR + ' 54');
+
     document.getElementById('pillBadText').textContent = stagM === 0 ? ('Сквозной продув +' + tBadRound + '°C') : ('Застой ' + stagM + ' м · +' + tBadRound + '°C');
   }
 
